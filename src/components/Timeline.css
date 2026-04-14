@@ -1,0 +1,251 @@
+.timeline-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 100px;
+  padding-bottom: 160px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  line-height: 1;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.empty-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brown-light);
+  text-align: center;
+}
+
+.timeline {
+  padding: 8px 16px 160px;
+}
+
+.timeline-group {
+  margin-bottom: 8px;
+}
+
+.date-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brown-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 16px 4px 8px;
+}
+
+/* Entries wrapper — holds the continuous vertical line */
+.group-entries {
+  position: relative;
+}
+
+/* Single continuous line spanning the whole group */
+.group-entries::before {
+  content: '';
+  position: absolute;
+  /* 52px row-left + 10px to dot center - 1px half line-width */
+  left: 61px;
+  top: 19px;   /* center of first dot */
+  bottom: 0;
+  width: 2px;
+  background: var(--beige);
+  z-index: 0;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.row-left {
+  width: 52px;
+  padding-top: 13px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.entry-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brown-light);
+  white-space: nowrap;
+}
+
+/* Dot column — sits on top of the continuous line */
+.row-dot-col {
+  width: 20px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.line-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brown-light);
+  border: 2.5px solid var(--cream);
+  flex-shrink: 0;
+}
+
+.row-right {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0 4px 8px;
+  box-sizing: border-box;
+}
+
+.entry-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 12px 16px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  box-shadow: 0 2px 10px rgba(58, 40, 32, 0.07);
+  border: 1.5px solid var(--beige);
+}
+
+/* 100×100 image slot */
+.entry-img-wrap {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.entry-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.entry-img-wrap img.wobble {
+  animation: wobble 0.55s ease;
+}
+
+/* Text area */
+.entry-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brown-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.entry-note {
+  font-size: 13px;
+  color: var(--brown-light);
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  width: 100%;
+}
+
+.entry-calories {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brown-light);
+  margin-top: 4px;
+}
+
+/* Three-dot menu button — flex item, sits at the end */
+.menu-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--brown-light);
+  line-height: 1;
+  padding: 4px 2px;
+  border-radius: 8px;
+  transition: background 0.12s;
+  letter-spacing: 1px;
+  align-self: flex-start;
+}
+
+.menu-btn:active {
+  background: var(--beige);
+}
+
+/* Dropdown */
+.entry-menu {
+  position: absolute;
+  top: 12px;
+  right: 36px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 16px rgba(58, 40, 32, 0.15);
+  border: 1.5px solid var(--beige);
+  overflow: hidden;
+  z-index: 10;
+  animation: popIn 0.15s ease;
+  min-width: 100px;
+}
+
+.entry-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brown-dark);
+  background: none;
+  border-bottom: 1px solid var(--beige);
+  transition: background 0.1s;
+}
+
+.entry-menu button:last-child {
+  border-bottom: none;
+}
+
+.entry-menu button:active {
+  background: var(--beige);
+}
+
+.entry-menu .menu-delete {
+  color: #D94F4F;
+}
+
+/* Day total row */
+.day-total {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brown-mid);
+  background: var(--beige);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}

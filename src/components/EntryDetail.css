@@ -1,0 +1,198 @@
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 20, 16, 0.5);
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.detail-sheet {
+  width: 100%;
+  max-width: 430px;
+  background: var(--white);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 12px 24px 48px;
+  animation: slideUp 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--beige);
+  border-radius: 2px;
+  margin: 0 auto 20px;
+}
+
+.detail-sticker {
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin-bottom: 12px;
+  min-height: 200px;
+  border: 2px solid var(--beige);
+}
+
+.detail-sticker-img {
+  max-width: 100%;
+  max-height: 220px;
+}
+
+.detail-timestamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-timestamp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown-light);
+}
+
+.date-edit-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.date-edit-btn:active {
+  background: var(--beige);
+}
+
+.date-picker-input {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--beige);
+  background: var(--white);
+  color: var(--brown-dark);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.date-picker-input:focus {
+  outline: none;
+  border-color: var(--brown-light);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown-mid);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.optional {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--brown-light);
+}
+
+.field-input {
+  padding: 12px 14px;
+  background: var(--cream);
+  border: 2px solid var(--beige);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown-dark);
+  transition: border-color 0.15s;
+}
+
+.field-input:focus {
+  border-color: var(--brown-light);
+}
+
+.field-textarea {
+  padding: 12px 14px;
+  background: var(--cream);
+  border: 2px solid var(--beige);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown-dark);
+  resize: vertical;
+  transition: border-color 0.15s;
+  line-height: 1.5;
+}
+
+.field-textarea:focus {
+  border-color: var(--brown-light);
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--brown-light);
+  font-weight: 400;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-delete {
+  flex: 1;
+  padding: 14px;
+  background: #FFF0F0;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 700;
+  color: #D94F4F;
+  border: 2px solid #FCCACA;
+  transition: background 0.15s;
+}
+
+.btn-delete.confirm {
+  background: #D94F4F;
+  color: var(--white);
+  border-color: #D94F4F;
+}
+
+.btn-delete:active {
+  opacity: 0.8;
+}
+
+.btn-save-detail {
+  flex: 2;
+  padding: 14px;
+  background: var(--brown-dark);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--white);
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-save-detail:active {
+  background: var(--brown-mid);
+  transform: scale(0.97);
+}

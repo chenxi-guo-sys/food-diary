@@ -1,0 +1,212 @@
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ── Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 12px;
+  background: var(--white);
+  border-bottom: 1.5px solid var(--beige);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--brown-dark);
+  line-height: 1;
+}
+
+.header-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brown-light);
+}
+
+/* View toggle */
+.view-toggle {
+  display: flex;
+  background: var(--beige);
+  border-radius: 20px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.toggle-btn {
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown-light);
+  background: none;
+  transition: background 0.18s, color 0.18s;
+}
+
+.toggle-btn.active {
+  background: var(--white);
+  color: var(--brown-dark);
+  box-shadow: 0 1px 4px rgba(58, 40, 32, 0.1);
+}
+
+/* ── Main ── */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--brown-dark);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(58, 40, 32, 0.35);
+  z-index: 110;
+  border: 3px solid var(--white);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.fab:active {
+  transform: translateX(-50%) scale(0.92);
+  box-shadow: 0 2px 10px rgba(58, 40, 32, 0.25);
+}
+
+/* ── Stats ── */
+.stats-view {
+  padding: 16px 16px 160px;
+}
+
+/* Month navigation */
+.stats-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.stats-nav-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--white);
+  border-radius: 50%;
+  border: 1.5px solid var(--beige);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brown-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.stats-nav-btn:active {
+  background: var(--beige);
+}
+
+.stats-month-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--brown-dark);
+}
+
+/* Summary pills */
+.stats-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.stats-pill {
+  background: var(--beige);
+  color: var(--brown-dark);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+
+/* Empty state */
+.stats-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 40px;
+}
+
+.stats-empty p {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown-light);
+}
+
+/* Day cards */
+.stats-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.day-card {
+  border-radius: 24px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 2px 10px rgba(58,40,32,0.06);
+}
+
+.day-card-header {
+  margin-bottom: 14px;
+}
+
+.day-card-date {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--brown-dark);
+  line-height: 1.2;
+}
+
+.day-card-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brown-mid);
+  margin-top: 2px;
+}
+
+.day-card-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.day-card-sticker {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
